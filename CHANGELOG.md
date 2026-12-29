@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/matheusmsil/URL-Shortener/compare/v0.1.0...v0.1.1) (2026-12-29)
+
+
+### Documentation
+
+* update session notes for Session 4 ([#58](https://github.com/matheusmsil/URL-Shortener/issues/58)) ([41e649f](https://github.com/matheusmsil/URL-Shortener/commit/41e649f82cce1385217fcff665d64d7101d2c420))
+
 ## 0.1.0 (2026-11-10)
 
 
