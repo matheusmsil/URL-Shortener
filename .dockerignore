@@ -1,0 +1,23 @@
+# Version control and CI
+.git/
+.github/
+
+# Virtual environment (the image builds its own)
+.venv/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local database
+*.db
+
+# Not needed to run the app
+tests/
+docs/
+postman/
+.postman/
+*.md
