@@ -2,6 +2,27 @@
 
 Newest entry first. Each entry covers where the session ended, what I struggled with, commands to revisit, and what to try next.
 
+## 2026-12-29 — Session 4 (done)
+
+- **Status:** Done: #42 release-please (PR #53) and the `v0.1.0` release (PR #54) on 2026-11-10; #43 Dockerfile (PR #55) and #44 GHCR image (PR #56) today. This completes Session 4. The first image is `ghcr.io/matheusmsil/url-shortener:sha-a858e4a`. Milestone `v0.2.0` moved to 2027-01-30.
+- **Still to check:**
+  - The GHCR package's visibility: new packages are private, so make it public and `docker pull` it without logging in.
+  - The next release PR (`v0.2.0`) should push the image tags `0.2.0` and `latest`.
+  - The project board's "In progress" column is full of finished items. Turn on the Workflows "Item closed → Done" and "Pull request merged → Done", and move the old closed items.
+- **Decisions worth remembering for interviews:**
+  - Layer order for caching: lockfile and `uv sync` before `COPY app/`, so a code change reuses the dependency layer (verified: `CACHED`).
+  - Non-root container user; `/app` owned by root, only `/data` writable.
+  - Exec-form `CMD` so Uvicorn is PID 1 and gets `SIGTERM`: `Exited (0)`, not `137`.
+  - Build once, tag by SHA (immutable, for deploys and rollbacks); version and `latest` only on releases.
+  - `GITHUB_TOKEN` with `packages: write` for GHCR. Tag builds depend on release-please's personal token, because events from `GITHUB_TOKEN` don't trigger workflows.
+- **Struggled with:**
+  - #43 and #44 started with one-line issue bodies and no Done when, and #44's code was written on `main` before the branch existed.
+  - PR #55 was merged without a review, a minute after it was opened.
+  - PR #56 was merged with the placeholder `<!-- link to the image run -->` still in "How it was tested", so the run link is missing from the commit on `main`.
+- **Went well:** "How it was tested" on #55 came from real command output, one line per Done when item. #44 split its checks into what the PR can prove and what can only be verified after merging, so `checklists` didn't block on things it couldn't prove.
+- **Commands to revisit:** `docker build`, `docker run --rm -p`, `docker history`, `docker inspect`, `docker exec`, `gh run watch --exit-status`.
+- **Try next:** in Session 5, write the Done when before creating the branch, and reread the whole PR description, placeholders included, right before merging.
+
 ## 2026-11-06 — Session 3 (done)
 
 - **Status:** Done: #36 create links (PR #39), #37 redirect (PR #40), #38 stats (PR #41), and an extra, #45 Postman collection (PR #46). This completes Session 3. Session 4 issues are ready: #42 release-please, #43 Dockerfile, #44 GHCR image.
