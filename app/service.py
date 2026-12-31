@@ -3,7 +3,7 @@ import string
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from app.repository import CodeAlreadyExistsError, SqliteLinkRepository
+from app.repository import CodeAlreadyExistsError, LinkRepository
 
 ALPHABET = string.ascii_letters + string.digits
 CODE_LENGTH = 7
@@ -38,7 +38,7 @@ def generate_code() -> str:
 class LinkService:
     def __init__(
         self,
-        repository: SqliteLinkRepository,
+        repository: LinkRepository,
         code_generator: Callable[[], str] = generate_code,
     ) -> None:
         self._repository = repository

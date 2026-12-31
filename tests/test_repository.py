@@ -2,7 +2,8 @@ import sqlite3
 
 import pytest
 
-from app.repository import CodeAlreadyExistsError, SqliteLinkRepository
+from app.repository import CodeAlreadyExistsError
+from app.sqlite_repository import SqliteLinkRepository
 
 
 def test_add_stores_link(db: sqlite3.Connection) -> None:

@@ -6,8 +6,8 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, HttpUrl
 
 from app.db import get_db
-from app.repository import SqliteLinkRepository
 from app.service import LinkNotFoundError, LinkService
+from app.sqlite_repository import SqliteLinkRepository
 
 router = APIRouter()
 

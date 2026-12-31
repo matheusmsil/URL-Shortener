@@ -3,13 +3,13 @@ import sqlite3
 
 import pytest
 
-from app.repository import SqliteLinkRepository
 from app.service import (
     CodeGenerationError,
     LinkNotFoundError,
     LinkService,
     generate_code,
 )
+from app.sqlite_repository import SqliteLinkRepository
 
 
 def test_generate_code_returns_seven_base62_characters() -> None:
