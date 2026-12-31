@@ -3,13 +3,13 @@ import sqlite3
 
 import pytest
 
-from app.repository import LinkRepository
 from app.service import (
     CodeGenerationError,
     LinkNotFoundError,
     LinkService,
     generate_code,
 )
+from app.sqlite_repository import SqliteLinkRepository
 
 
 def test_generate_code_returns_seven_base62_characters() -> None:
@@ -17,7 +17,7 @@ def test_generate_code_returns_seven_base62_characters() -> None:
 
 
 def test_create_link_saves_link(db: sqlite3.Connection) -> None:
-    link = LinkService(LinkRepository(db)).create_link("https://example.com")
+    link = LinkService(SqliteLinkRepository(db)).create_link("https://example.com")
 
     assert link.url == "https://example.com"
     row = db.execute("SELECT url FROM links WHERE code = ?", (link.code,)).fetchone()
@@ -25,7 +25,7 @@ def test_create_link_saves_link(db: sqlite3.Connection) -> None:
 
 
 def test_create_link_retries_when_code_is_taken(db: sqlite3.Connection) -> None:
-    repository = LinkRepository(db)
+    repository = SqliteLinkRepository(db)
     repository.add("taken00", "https://other.example.com")
     codes = iter(["taken00", "free000"])
     service = LinkService(repository, code_generator=lambda: next(codes))
@@ -38,7 +38,7 @@ def test_create_link_retries_when_code_is_taken(db: sqlite3.Connection) -> None:
 def test_create_link_gives_up_when_every_code_is_taken(
     db: sqlite3.Connection,
 ) -> None:
-    repository = LinkRepository(db)
+    repository = SqliteLinkRepository(db)
     repository.add("taken00", "https://other.example.com")
     service = LinkService(repository, code_generator=lambda: "taken00")
 
@@ -47,7 +47,7 @@ def test_create_link_gives_up_when_every_code_is_taken(
 
 
 def test_resolve_returns_url_and_counts_click(db: sqlite3.Connection) -> None:
-    service = LinkService(LinkRepository(db))
+    service = LinkService(SqliteLinkRepository(db))
     link = service.create_link("https://example.com")
 
     assert service.resolve(link.code) == "https://example.com"
@@ -56,9 +56,9 @@ def test_resolve_returns_url_and_counts_click(db: sqlite3.Connection) -> None:
 
 def test_resolve_raises_for_unknown_code(db: sqlite3.Connection) -> None:
     with pytest.raises(LinkNotFoundError):
-        LinkService(LinkRepository(db)).resolve("missing")
+        LinkService(SqliteLinkRepository(db)).resolve("missing")
 
 
 def test_get_stats_raises_for_unknown_code(db: sqlite3.Connection) -> None:
     with pytest.raises(LinkNotFoundError):
-        LinkService(LinkRepository(db)).get_stats("missing")
+        LinkService(SqliteLinkRepository(db)).get_stats("missing")

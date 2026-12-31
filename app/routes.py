@@ -6,8 +6,8 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, HttpUrl
 
 from app.db import get_db
-from app.repository import LinkRepository
 from app.service import LinkNotFoundError, LinkService
+from app.sqlite_repository import SqliteLinkRepository
 
 router = APIRouter()
 
@@ -28,7 +28,7 @@ class StatsResponse(BaseModel):
 
 
 def get_service(db: Annotated[sqlite3.Connection, Depends(get_db)]) -> LinkService:
-    return LinkService(LinkRepository(db))
+    return LinkService(SqliteLinkRepository(db))
 
 
 @router.post("/links", status_code=status.HTTP_201_CREATED)
