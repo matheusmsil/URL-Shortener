@@ -5,7 +5,7 @@ class CodeAlreadyExistsError(Exception):
     pass
 
 
-class LinkRepository:
+class SqliteLinkRepository:
     def __init__(self, db: sqlite3.Connection) -> None:
         self._db = db
 
