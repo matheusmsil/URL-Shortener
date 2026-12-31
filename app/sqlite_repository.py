@@ -1,9 +1,9 @@
 import sqlite3
 
-from app.repository import CodeAlreadyExistsError
+from app.repository import CodeAlreadyExistsError, LinkRepository
 
 
-class SqliteLinkRepository:
+class SqliteLinkRepository(LinkRepository):
     def __init__(self, db: sqlite3.Connection) -> None:
         self._db = db
 
