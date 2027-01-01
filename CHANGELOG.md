@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/matheusmsil/URL-Shortener/compare/v0.1.1...v0.2.0) (2027-01-01)
+
+
+### Features
+
+* add Postgres link repository ([#66](https://github.com/matheusmsil/URL-Shortener/issues/66)) ([403e7b6](https://github.com/matheusmsil/URL-Shortener/commit/403e7b6a4c3c775a639dfe6c6638dc33dc11d097))
+
 ## [0.1.1](https://github.com/matheusmsil/URL-Shortener/compare/v0.1.0...v0.1.1) (2026-12-29)
 
 
