@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/matheusmsil/URL-Shortener/compare/v0.2.0...v0.2.1) (2027-01-01)
+
+
+### Documentation
+
+* update session notes for Session 5 and switch to scenarios ([#70](https://github.com/matheusmsil/URL-Shortener/issues/70)) ([5cfa2bb](https://github.com/matheusmsil/URL-Shortener/commit/5cfa2bb15d8719dbeddf8337316605c40a920b22))
+
 ## [0.2.0](https://github.com/matheusmsil/URL-Shortener/compare/v0.1.1...v0.2.0) (2027-01-01)
 
 
