@@ -33,6 +33,10 @@ def repository(
     # Postgres tests need a real server, e.g. the one from `docker compose up`.
     url = os.environ.get("TEST_DATABASE_URL")
     if not url:
+        # GitHub Actions sets CI=true. There, a missing URL is a broken setup,
+        # and skipping would hide that Postgres is no longer tested.
+        if os.environ.get("CI"):
+            pytest.fail("TEST_DATABASE_URL must be set in CI")
         pytest.skip("TEST_DATABASE_URL is not set")
     with psycopg.connect(url) as connection:
         create_schema(connection)
