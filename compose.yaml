@@ -1,0 +1,32 @@
+# Local development: `docker compose up` starts the app and Postgres.
+# Credentials below are local-only defaults, not secrets. Override them with
+# environment variables or a .env file.
+
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        # Wait until Postgres accepts connections, not just until its container starts.
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-links}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-links}
+      POSTGRES_DB: ${POSTGRES_DB:-links}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # $$ escapes Compose interpolation, so the variables are read inside the container.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  # Named volume: data survives `docker compose down`; `down -v` removes it.
+  pgdata:
