@@ -1,6 +1,4 @@
-import os
 import sqlite3
-from collections.abc import Iterator
 from pathlib import Path
 
 SCHEMA = """
@@ -18,11 +16,3 @@ def connect(path: str | Path) -> sqlite3.Connection:
     connection = sqlite3.connect(path, check_same_thread=False)
     connection.execute(SCHEMA)
     return connection
-
-
-def get_db() -> Iterator[sqlite3.Connection]:
-    connection = connect(os.environ.get("DATABASE_PATH", "links.db"))
-    try:
-        yield connection
-    finally:
-        connection.close()
