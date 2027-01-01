@@ -7,6 +7,9 @@ services:
     build: .
     ports:
       - "${APP_PORT:-8000}:8000"
+    environment:
+      # "db" is the Postgres service's hostname on the Compose network.
+      DATABASE_URL: postgresql://${POSTGRES_USER:-links}:${POSTGRES_PASSWORD:-links}@db:5432/${POSTGRES_DB:-links}
     depends_on:
       db:
         # Wait until Postgres accepts connections, not just until its container starts.
