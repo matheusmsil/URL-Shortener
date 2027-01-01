@@ -2,6 +2,26 @@
 
 Newest entry first. Each entry covers where the session ended, what I struggled with, commands to revisit, and what to try next.
 
+## 2027-01-01 — Session 5 (done)
+
+- **Status:** Session 4 leftovers done on 2026-12-29: package public, `0.1.1` tags verified (same digest for `0.1.1`, `latest` and `sha-612344c`), issues moved to a closed `v0.1.1` milestone, board cleaned. Session 5 done: #60 repository interface (PR #64), #61 Compose with Postgres (PR #65), #62 Postgres repository (PR #66), #63 Postgres in CI (PR #68), and the `v0.2.0` release (PR #67). `0.2.0` and `latest` are on GHCR with the same digest. This completes Session 5 and the numbered plan: Sessions 6–10 are replaced by scenario work, starting with Scenario 1, Campaign launch.
+- **Decisions worth remembering for interviews:**
+  - `LinkRepository` is a `typing.Protocol`: structural typing checked by mypy wherever an object is used as one. Implementations also subclass it, so mypy checks them where they're defined (that came from my review on #64).
+  - Strategy chosen by config: `DATABASE_URL` set → Postgres, unset → SQLite. Only `get_repository` names a backend.
+  - In Postgres a failed statement aborts the whole transaction, so each repository method runs in its own. Without it, the retry after a duplicate code failed with `InFailedSqlTransaction`. SQLite doesn't behave this way, which is why the tests go through the interface and run on both backends.
+  - Connection pool per process: connecting to Postgres costs a round trip and authentication, too slow per request.
+  - `depends_on: condition: service_healthy`: plain `depends_on` only waits for the container to start, not for Postgres to accept connections.
+  - CI uses a service container, a fresh Postgres per run. In CI a missing `TEST_DATABASE_URL` fails the Postgres tests instead of skipping them, because a skipped test looks green.
+  - Why Postgres at all: SQLite can't be shared by several instances or a worker, and lives inside the container. Stateless app servers and shared state elsewhere is the first step of horizontal scaling.
+- **Struggled with:**
+  - Reviews: #64 got a real review, with a comment that changed the code. #65, #66 and #68 were merged with no comments, #66 (160 lines, the largest PR so far) 7 minutes after it was opened.
+  - Changing the plan mid-session: proposed observability and a load test before Postgres, then went back to the original plan. Fine, but the trade-off (what the metrics would and wouldn't show) took a while to settle.
+  - Understanding where a `Protocol` is enforced: at the call site by the parameter type, and at the class only when it subclasses the Protocol.
+- **Went well:** the review loop on #64 (comment, fix commit, reply, updated description) was the first complete one on this repo. #68 proved CI catches broken Postgres SQL with a deliberate failing commit in a draft PR, then dropped it with `--force-with-lease`.
+- **Commands to revisit:** `docker compose up --build --wait`, `docker compose exec db psql`, `docker compose down -v`, `docker buildx imagetools inspect`, `gh pr create --draft`, `gh pr ready`, `git push --force-with-lease`, `gh run view --log`.
+- **Ideas:** observability (`/metrics`, request latency and errors) plus a Locust load test comparing SQLite and Postgres; close the Postgres pool in a FastAPI lifespan; schema migrations (Alembic) once the schema changes, which the campaign scenario will force.
+- **Try next:** start Scenario 1 by reading the PM's ticket and asking questions before writing any issue. Leave at least one comment on every PR before merging, even if it's only "checked X, looks right".
+
 ## 2026-12-29 — Session 4 (done)
 
 - **Status:** Done: #42 release-please (PR #53) and the `v0.1.0` release (PR #54) on 2026-11-10; #43 Dockerfile (PR #55) and #44 GHCR image (PR #56) today. This completes Session 4. The first image is `ghcr.io/matheusmsil/url-shortener:sha-a858e4a`. Milestone `v0.2.0` moved to 2027-01-30.

@@ -96,6 +96,18 @@ Each session is roughly half a day. Do them in order; repeat any that felt shaky
 - CI: Postgres as a service container for integration tests
 - Pattern focus: **repository**, **dependency injection**, **strategy**
 
+### Scenario work (replaces Sessions 6–10, from 2027-01-01)
+
+After Session 5 the numbered plan stops. Sessions 6–10 practiced skills on purpose ("create a conflict", "introduce a bug"); in real work they happen mid-feature, under a deadline, with unclear requirements. So the remaining skills are practiced inside realistic scenarios instead.
+
+How Claude runs a scenario:
+- Plays the stakeholders in character: the PM writes a vague ticket, a teammate merges conflicting work, support reports a bug in a released version, a deploy goes wrong.
+- I ask clarifying questions, split the ticket into issues, estimate, and run each through the full loop.
+- Claude injects events at realistic moments, aiming to cover every skill in the checklist under **Progress** across scenarios. Claude doesn't announce which skill an event targets until it's resolved.
+- Outside the roles, Claude stays a coach and strict reviewer, as described above.
+
+Sessions 6–10 are kept below as the list of skills to cover.
+
 ### Session 6 — Git hard scenarios, part 1
 - **Merge conflict**: two branches edit the same function; resolve with rebase
 - **Interactive rebase**: clean up a messy branch (squash, reword, reorder) before opening a PR
@@ -137,12 +149,25 @@ Claude: update this section at the end of each session.
 - [x] Session 2 — CI basics
 - [x] Session 3 — Core features with the full loop
 - [x] Session 4 — Releases and tags
-- [ ] Session 5 — Postgres and the repository pattern
-- [ ] Session 6 — Git hard scenarios, part 1
-- [ ] Session 7 — Caching and rate limiting
-- [ ] Session 8 — Git hard scenarios, part 2
-- [ ] Session 9 — CD and environments
-- [ ] Session 10 — Async processing and idempotency
+- [x] Session 5 — Postgres and the repository pattern
+- Sessions 6–10 — replaced by scenario work (see **Scenario work**)
+
+### Scenarios
+- [ ] Scenario 1 — Campaign launch: custom aliases and link expiry, with a deadline
+
+### Skills to cover across scenarios
+- [ ] Merge conflict resolved with rebase
+- [ ] Interactive rebase to clean up a branch before review
+- [ ] Revert a merged change through a PR
+- [ ] Hotfix from a release tag, then bring the fix back to `main`
+- [ ] Cherry-pick a fix between branches
+- [ ] Find a regression with `git bisect`
+- [ ] Cache-aside with invalidation (Redis)
+- [ ] Rate limiting
+- [ ] Deploy with approval, then roll back to the previous tag
+- [ ] Async processing and idempotency keys
+- [ ] Stacked PRs
+- [ ] Schema migration without downtime
 
 ### Notes
 Session notes live in `docs/session-notes.md`.
